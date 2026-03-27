@@ -58,10 +58,10 @@ public final class Constants {
     
 
     //TODO Test and input all module offsets
-    public static final double kFLOffset= -0.018066;
-    public static final double kFROffset = -0.424561;
-    public static final double kBLOffset = 0.308105;
-    public static final double kBROffset = -0.365723;
+    public static final double kFLOffset = -0.026367;
+    public static final double kFROffset = 0.072998;
+    public static final double kBLOffset = 0.307129 ;
+    public static final double kBROffset = 0.136475 ;
 
 
     //TODO Invert any motor to match controller output
@@ -70,12 +70,12 @@ public final class Constants {
     public static final boolean kBackLeftSteerEncoderReversed = true;
     public static final boolean kBackRightSteerEncoderReversed = true;
 
-    public static final boolean kFrontLeftDriveEncoderReversed = false;
-    public static final boolean kFrontRightDriveEncoderReversed = false;
+    public static final boolean kFrontLeftDriveEncoderReversed = true;
+    public static final boolean kFrontRightDriveEncoderReversed = true;
     public static final boolean kBackLeftDriveEncoderReversed = true;
-    public static final boolean kBackRightDriveEncoderReversed = false;
+    public static final boolean kBackRightDriveEncoderReversed = true;
 
-    public static final boolean kFrontLeftDriveAbsoluteEncoderReversed = false;
+    public static final boolean kFrontLeftDriveAbsoluteEncoderReversed = true;
     public static final boolean kFrontRightDriveAbsoluteEncoderReversed = true;
     public static final boolean kBackLeftDriveAbsoluteEncoderReversed = true;
     public static final boolean kBackRightDriveAbsoluteEncoderReversed = true;
@@ -84,10 +84,10 @@ public final class Constants {
     public static final double kPhysicalMaxAngularSpeedRadiansPerSecond =kPhysicalMaxSpeedMetersPerSecond/(kTrackWidth/2);
 
     //For limiting speed while driving
-    public static final double kTeleDriveMaxSpeedMetersPerSecond = kPhysicalMaxSpeedMetersPerSecond / 1.0;
+    public static final double kTeleDriveMaxSpeedMetersPerSecond = kPhysicalMaxSpeedMetersPerSecond / 2.0;
     public static final double kTeleDriveMaxAngularSpeedRadiansPerSecond = kPhysicalMaxAngularSpeedRadiansPerSecond / 1.0;
-    public static final double kTeleDriveMaxAccelerationUnitsPerSecond = 2.0;
-    public static final double kTeleDriveMaxAngularAccelerationUnitsPerSecond = 0.75;
+    public static final double kTeleDriveMaxAccelerationUnitsPerSecond = 2;
+    public static final double kTeleDriveMaxAngularAccelerationUnitsPerSecond = 5;
   }
   
   public static final class ModuleConstants {
@@ -102,9 +102,9 @@ public final class Constants {
     public static final double kDriveEncoderRPM2MeterPerSec = kDriveEncoderRot2Meter / 60;
     public static final double kSteerEncoderRPM2DegPerSec = kTurningConversionFactor2Deg / 60;
 
-    public static final double kPTurning = 0.00000075;
-    public static final double kITurning = 0.0;
-    public static final double kDTurning = 0.0;
+    public static final double kPTurning = 0.75;
+    public static final double kITurning = 0.000001;
+    public static final double kDTurning = 0.000005;
 
     public static final double moduleRadius = Units.inchesToMeters(Constants.DriveConstants.kTrackWidth/2); //measured from center of robot to furthest module.
   }
@@ -115,24 +115,6 @@ public final class Constants {
     public static final int kLeftStickPort = 0;
     public static final int kRightStickPort = 1;
   }
- 
-
-
-  /*public static final class limelightConstants{
-    public static final double thetakP = 4;
-    public static final double thetakI = 0.0002;
-    public static final double thetakD = 0;
-
-    public static final double linearkP = 1.25;
-    public static final double linearkI = 0.001;
-    public static final double linearkD = 0.05;
-
-    public static final double limelightAngle = 30;
-    public static final double limelightDistanceForward = 10.5; //inches
-    public static final double limelightDistanceRight = 2.5; //inches
-    public static final double limelightHeight = 10.5; //inches
-  }*/
-
 
   public static final class AutoConstants {
     public static final double kMaxSpeedMetersPerSecond = DriveConstants.kPhysicalMaxSpeedMetersPerSecond/2;//0.5;

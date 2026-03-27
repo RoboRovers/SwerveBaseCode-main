@@ -14,7 +14,7 @@ public class Drive extends Command{
     public final CommandJoystick left, right;
 
     private final SlewRateLimiter xLimiter, yLimiter, turningLimiter;
-    private boolean fieldOriented=false;
+    private boolean fieldOriented = false;
     public double ySpeed, xSpeed, turningSpeed;
     public ChassisSpeeds chassisSpeeds;
 
@@ -48,7 +48,7 @@ public class Drive extends Command{
     public void execute() {
         xSpeed = -left.getY();
         ySpeed = left.getX();
-        turningSpeed = -right.getX();
+        turningSpeed = right.getX();
         fieldOriented = s_Swerve.fieldOriented;
 
         xSpeed = Math.abs(xSpeed) > DEADBAND ? xSpeed : 0.0;

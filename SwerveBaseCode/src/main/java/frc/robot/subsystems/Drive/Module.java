@@ -142,7 +142,7 @@ driveMotor.configure(driveValues, ResetMode.kResetSafeParameters, PersistMode.kP
     .positionConversionFactor(ModuleConstants.kTurningConversionFactor2Deg)
     .velocityConversionFactor(ModuleConstants.kSteerEncoderRPM2DegPerSec);
     steerValues.closedLoop
-    .feedbackSensor(FeedbackSensor.kPrimaryEncoder).pid(0.00325, 0.000, 0.00).positionWrappingEnabled(true).positionWrappingInputRange(0.000001, 360);
+    .feedbackSensor(FeedbackSensor.kPrimaryEncoder).pid(0.01, 0.000001, 0.00).positionWrappingEnabled(true).positionWrappingInputRange(-179.99999999999, 180);
   
 
     
