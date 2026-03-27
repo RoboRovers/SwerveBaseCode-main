@@ -62,7 +62,7 @@ public class Swerve extends SubsystemBase{
     
     public double getHeading() 
     {
-        return Math.IEEEremainder(-gyro.getAngle(), 360); //TODO Should be counter-clockwise as positive rotation
+        return Math.IEEEremainder(gyro.getAngle(), 360); //TODO Should be counter-clockwise as positive rotation
     }
     
     public Rotation2d getRotation2d() 

@@ -21,7 +21,7 @@ public class Climber extends SubsystemBase {
   public SparkMax climbMotor;
   public RelativeEncoder climberEncoder;
 
-  public static final double climberSpeed = 0.5;
+  public static final double climberSpeed = 0.75;
   public static final boolean climberInverted = false;
   public static final int climberCurrentLimit = 40;
   public static final double climberFactor = 1.0;
@@ -48,16 +48,22 @@ public class Climber extends SubsystemBase {
   }
 
   public Command climbUp() {
-    return runOnce(
+    return startEnd(
         () -> {
          climbMotor.set(climberSpeed);
+        },
+        () -> {
+          climbMotor.set(0);
         });
   }
 
   public Command climbDown() {
-    return runOnce(
+    return startEnd(
         () -> {
          climbMotor.set(-climberSpeed);
+        },
+        () -> {
+          climbMotor.set(0);
         });
   }
 

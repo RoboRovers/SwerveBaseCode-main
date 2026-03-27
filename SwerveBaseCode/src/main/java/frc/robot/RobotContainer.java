@@ -33,9 +33,9 @@ public class RobotContainer {
   public RobotContainer() {
     // Configure the trigger bindings
     configureFiles();
-    
-    s_Swerve.setDefaultCommand(c_Drive);
     configureBindings();
+    s_Swerve.setDefaultCommand(c_Drive);
+    
   }
 
  
@@ -45,9 +45,9 @@ public class RobotContainer {
     u_Controller.rightStick.button(3).toggleOnTrue(s_Swerve.fieldOrientedToggle());
     u_Controller.rightStick.button(4).onTrue(s_Swerve.resetWheels()); //window looking button
 
-    /*u_Controller.climbUp.onTrue(s_Climber.climbUp());
-    u_Controller.climbDown.onTrue(s_Climber.climbDown());
-    u_Controller.climbStop.onTrue(s_Climber.climbStop());*/
+    u_Controller.climbUp.whileTrue(s_Climber.climbUp());
+    u_Controller.climbDown.whileTrue(s_Climber.climbDown());
+    u_Controller.climbStop.whileTrue(s_Climber.climbStop());
 
   }
 
@@ -56,6 +56,7 @@ public class RobotContainer {
     u_Controller = new Controller();
     s_Swerve = new Swerve();
     c_Drive = new Drive(s_Swerve, u_Controller.leftStick, u_Controller.rightStick);
+    s_Climber = new Climber();
 
   }
   /**
