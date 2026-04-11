@@ -26,38 +26,15 @@ public final class Constants {
   public static final class DriveConstants {
 
     public static final Distance wheelRadius = edu.wpi.first.units.Units.Inches.of(1.5);
-    // public static final double wheelRadius = Units.inchesToMeters(1.5);
     public static final double COF = 1.2;
-    //TODO Input trackWidth and WheelBase measurements
-    public static final double kTrackWidth = Units.inchesToMeters(23.75);
-      // Distance between right and left wheels
-    public static final double kWheelBase = Units.inchesToMeters(23.75);
-      // Distance between front and back wheels
+    public static final double kTrackWidth = Units.inchesToMeters(23.75); // Distance between right and left wheels
+    public static final double kWheelBase = Units.inchesToMeters(23.75); // Distance between front and back wheels
     public static final SwerveDriveKinematics kDriveKinematics = new SwerveDriveKinematics(
       new Translation2d(kWheelBase / 2, -kTrackWidth / 2), //front left
       new Translation2d(kWheelBase / 2, kTrackWidth / 2), //front right
       new Translation2d(-kWheelBase / 2, -kTrackWidth / 2), //back left
       new Translation2d(-kWheelBase / 2, kTrackWidth / 2)); //back right
 
-
-    //TODO Configure all motor controller CAN Bus ports
-    //start front front left to front right to back right and all drives then all steers then all absolutes
-    /*public static final int kFrontLeftTurningMotorPort = 2;//2
-    public static final int kFrontLeftDriveMotorPort = 1;//1
-    public static final int kFrontLeftDriveAbsoluteEncoderPort = 10;//10
-    
-    public static final int kFrontRightTurningMotorPort = 4;//6
-    public static final int kFrontRightDriveMotorPort = 3;//5
-    public static final int kFrontRightDriveAbsoluteEncoderPort = 100; //11
-
-    public static final int kBackLeftTurningMotorPort = 50; //3
-    public static final int kBackLeftDriveMotorPort = 60; //4
-    public static final int kBackLeftDriveAbsoluteEncoderPort = 110; //12
-
-    public static final int kBackRightTurningMotorPort = 70; //7
-    public static final int kBackRightDriveMotorPort = 80; //8
-    public static final int kBackRightDriveAbsoluteEncoderPort = 120;//13*/
-    
 
     //TODO Test and input all module offsets
     public static final double kFLOffset = -0.026367;
@@ -86,7 +63,7 @@ public final class Constants {
     public static final double kPhysicalMaxAngularSpeedRadiansPerSecond = kPhysicalMaxSpeedMetersPerSecond/(kTrackWidth/2);
 
     //For limiting speed while driving
-    public static final double kTeleDriveMaxSpeedMetersPerSecond = kPhysicalMaxSpeedMetersPerSecond / 2.0;
+    public static final double kTeleDriveMaxSpeedMetersPerSecond = kPhysicalMaxSpeedMetersPerSecond / 1.0;
     public static final double kTeleDriveMaxAngularSpeedRadiansPerSecond = kPhysicalMaxAngularSpeedRadiansPerSecond / 1.0;
     public static final double kTeleDriveMaxAccelerationUnitsPerSecond = 2;
     public static final double kTeleDriveMaxAngularAccelerationUnitsPerSecond = 5;
@@ -142,8 +119,7 @@ public final class Constants {
     public static final TrapezoidProfile.Constraints kLinearConstraints = 
             new TrapezoidProfile.Constraints(
                 kMaxSpeedMetersPerSecond,
-                kMaxAccelerationMetersPerSecondSquared
-            );
+                kMaxAccelerationMetersPerSecondSquared);
   }
 }
 

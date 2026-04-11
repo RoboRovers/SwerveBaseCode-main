@@ -4,7 +4,12 @@
 
 package frc.robot;
 
+import frc.robot.commands.Autos;
 import frc.robot.commands.Drive;
+
+import com.pathplanner.lib.commands.PathPlannerAuto;
+
+import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.subsystems.Climber;
@@ -23,12 +28,17 @@ public class RobotContainer {
   public Swerve s_Swerve;
   public Drive c_Drive;
   public Climber s_Climber;
+  public SendableChooser<Command> autochooser;
+  public Autos autos;
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. **/
   public RobotContainer() {
-    configureFiles();
-    configureBindings();
-    s_Swerve.setDefaultCommand(c_Drive);    
+      configureFiles();
+      configureBindings();
+      s_Swerve.setDefaultCommand(c_Drive);  
+      autochooser = new SendableChooser<Command>(); 
+      autochooser.addOption("LMid", new PathPlannerAuto("LMid"));
+      autochooser.addOption("RMid", new PathPlannerAuto("RMid"));
   }
  
   private void configureBindings() {
@@ -53,8 +63,8 @@ public class RobotContainer {
    * @return the command to run in autonomous **/
 
   public Command getAutonomousCommand() {
-    //Autonomous Command
-    return Commands.none();
+      //Autonomous Command
+      return autochooser.getSelected();
   }
 }
 

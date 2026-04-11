@@ -35,14 +35,14 @@ public class Climber extends SubsystemBase {
     public Command climbStop() {
       return runOnce(
           () -> {
-          climbMotor.set(0);
+            climbMotor.set(0);
           });
     }
 
     public Command climbUp() {
       return startEnd(
           () -> {
-          climbMotor.set(climberSpeed);
+            climbMotor.set(climberSpeed);
           },
           () -> {
             climbMotor.set(0);
@@ -52,7 +52,7 @@ public class Climber extends SubsystemBase {
     public Command climbDown() {
       return startEnd(
           () -> {
-          climbMotor.set(-climberSpeed);
+            climbMotor.set(-climberSpeed);
           },
           () -> {
             climbMotor.set(0);
