@@ -37,10 +37,10 @@ public final class Constants {
 
 
     //TODO Test and input all module offsets
-    public static final double kFLOffset = -0.026367;
+    public static final double kFLOffset = -0.015381;
     public static final double kFROffset = 0.072998;
-    public static final double kBLOffset = 0.307129 ;
-    public static final double kBROffset = 0.136475 ;
+    public static final double kBLOffset = 0.305908 ;
+    public static final double kBROffset = 0.135742 ;
 
 
     //TODO Invert any motor to match controller output
@@ -101,12 +101,13 @@ public final class Constants {
     public static final double kMaxAngularSpeedRadiansPerSecond =  DriveConstants.kTeleDriveMaxAngularSpeedRadiansPerSecond;
     public static final double kMaxAngularAccelerationUnitsPerSecond = DriveConstants.kTeleDriveMaxAngularAccelerationUnitsPerSecond;
 
-    public static  double kPTranslation = 5;
+    public static  double kPTranslation = .1;
     public static  double kITranslation = 0;
     public static  double kDTranslation = 0;
 
-    public static final double kPTheta = 5;
-    public static final double kITheta = 0;
+    public static final double kPTheta = .01
+    ;
+    public static final double kITheta = 000001;
     public static final double kDTheta = 0;
 
 

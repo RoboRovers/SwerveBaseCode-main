@@ -13,13 +13,19 @@
         {
           "type": "path",
           "data": {
-            "pathName": "LMid"
+            "pathName": "LOut"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "L_Mid"
           }
         }
       ]
     }
   },
   "resetOdom": true,
-  "folder": null,
+  "folder": "Autos",
   "choreoAuto": false
 }

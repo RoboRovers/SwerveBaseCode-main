@@ -24,7 +24,7 @@ public final class Autos {
     private PIDController transConstants = new PIDController(AutoConstants.kPTranslation, AutoConstants.kITranslation, AutoConstants.kDTranslation);
     private PIDController rotConstants = new PIDController(AutoConstants.kPTheta, AutoConstants.kITheta, AutoConstants.kDTheta);
 
-    private Autos(Drive s_Drive, Swerve s_Swerve, Climber s_Climber) {
+    public Autos(Drive s_Drive, Swerve s_Swerve, Climber s_Climber) {
         this.s_Swerve = s_Swerve;
         this.s_Drive = s_Drive;
 
