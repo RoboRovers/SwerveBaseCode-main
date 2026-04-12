@@ -1,11 +1,7 @@
-package frc.robot.Subsystems.Drive;
+package frc.robot.subsystems.Drive;
 
 import java.util.Optional;
-
 import com.studica.frc.AHRS;
-
-// import com.studica.frc.AHRS;
-
 
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
@@ -20,8 +16,8 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Util.Constants.DriveConstants;
-import frc.robot.Util.RobotMap.Map_Controller;
 import frc.robot.Util.RobotMap.Map_DriveTrain;
+
 
 public class Swerve extends SubsystemBase{
     public boolean fieldOriented = false;
@@ -29,7 +25,6 @@ public class Swerve extends SubsystemBase{
     public boolean isRedAlliance;
     Optional<Alliance> alliance;
   
-    
     public static Module frontLeftModule = new Module(Map_DriveTrain.Front_Left_Steer, Map_DriveTrain.Front_Left_Drive, DriveConstants.kFrontLeftDriveEncoderReversed, DriveConstants.kFrontLeftSteerEncoderReversed, Map_DriveTrain.Front_Left_CANCoder, DriveConstants.kFLOffset, DriveConstants.kFrontLeftDriveAbsoluteEncoderReversed);
     public static Module frontRightModule = new Module(Map_DriveTrain.Front_Right_Steer, Map_DriveTrain.Front_Right_Drive, DriveConstants.kFrontRightDriveEncoderReversed, DriveConstants.kFrontRightSteerEncoderReversed, Map_DriveTrain.Front_Right_CANCoder, DriveConstants.kFROffset, DriveConstants.kFrontRightDriveAbsoluteEncoderReversed);
     public static Module backLeftModule = new Module(Map_DriveTrain.Back_Left_Steer, Map_DriveTrain.Back_Left_Drive, DriveConstants.kBackLeftDriveEncoderReversed, DriveConstants.kBackLeftSteerEncoderReversed, Map_DriveTrain.Back_Left_CANCoder, DriveConstants.kBLOffset, DriveConstants.kBackLeftDriveAbsoluteEncoderReversed);
@@ -42,8 +37,8 @@ public class Swerve extends SubsystemBase{
         {
             Thread.sleep(500);
             zeroHeading();
-        } catch (Exception e) {}}).start();    
-        // alliance = getAlliance();
+        } 
+        catch (Exception e) {}}).start();    
     }
         
     //gyro int and heading code
@@ -57,7 +52,7 @@ public class Swerve extends SubsystemBase{
     
     public void setAngleAdjustment(double angle)
     {
-        gyro.setAngleAdjustment(angle+90);
+        gyro.setAngleAdjustment(angle + 90);
     }
     
     public double getHeading() 
@@ -72,13 +67,11 @@ public class Swerve extends SubsystemBase{
     
     public boolean allianceCheck() 
     {
-        // if (alliance.isPresent() && (alliance.get() == Alliance.Red)) {isRedAlliance = true;}else{isRedAlliance = false;}
-        // return isRedAlliance;
         var alliance = DriverStation.getAlliance();
-              if (alliance.isPresent()) {
+            if (alliance.isPresent()) {
                 return alliance.get() == DriverStation.Alliance.Red;
-              }
-              return false;
+            }
+        return false;
     }
 
     //Odometer code
@@ -167,8 +160,6 @@ public class Swerve extends SubsystemBase{
     @Override
     public void periodic() {
         odometer.update(getRotation2d(), getModulePositions());
-
-        //multiple debugging values are listed here. Names are self explanitory
         
         //Odometer and other gyro values
         SmartDashboard.putString("Robot Location", getPose().getTranslation().toString());
@@ -186,23 +177,17 @@ public class Swerve extends SubsystemBase{
         SmartDashboard.putNumber("Front Right RE Value", frontRightModule.getModulePosition().angle.getDegrees());
         SmartDashboard.putNumber("Back left RE Value", backLeftModule.getModulePosition().angle.getDegrees());
         SmartDashboard.putNumber("Back Right RE Value", backRightModule.getModulePosition().angle.getDegrees());
+
         //RE Distance Reading
         SmartDashboard.putNumber("Front Left Drive Position", frontLeftModule.getDrivePosition());
         SmartDashboard.putNumber("Front Right Drive Position", frontRightModule.getDrivePosition());
         SmartDashboard.putNumber("Back Left Drive Position", backLeftModule.getDrivePosition());
         SmartDashboard.putNumber("Back Right Drive Position", backRightModule.getDrivePosition());
 
-        /*SmartDashboard.putNumber("FL Drive Temp", frontLeftModule.driveMotor.getDeviceTemp().getValueAsDouble());
-        SmartDashboard.putNumber("FR Drive Temp", frontRightModule.driveMotor.getDeviceTemp().getValueAsDouble());
-        SmartDashboard.putNumber("BL Drive Temp", backLeftModule.driveMotor.getDeviceTemp().getValueAsDouble());
-        SmartDashboard.putNumber("BR Drive Temp", backRightModule.driveMotor.getDeviceTemp().getValueAsDouble());*/
-        
-  
-
-    //  flModPos = new SwerveModulePosition(frontLeftModule.getDrivePosition(), frontLeftModule.getSteerState().angle);
-    //  frModPos = new SwerveModulePosition(frontRightModule.getDrivePosition(), frontRightModule.getSteerState().angle);
-    //  blModPos = new SwerveModulePosition(backLeftModule.getDrivePosition(), backLeftModule.getSteerState().angle);
-    //  brModPos = new SwerveModulePosition(backRightModule.getDrivePosition(), backRightModule.getSteerState().angle);
-
-        }
+        //Motor Temps
+        SmartDashboard.putNumber("FL Drive Temp", frontLeftModule.driveMotor.getMotorTemperature());
+        SmartDashboard.putNumber("FR Drive Temp", frontRightModule.driveMotor.getMotorTemperature());
+        SmartDashboard.putNumber("BL Drive Temp", backLeftModule.driveMotor.getMotorTemperature());
+        SmartDashboard.putNumber("BR Drive Temp", backRightModule.driveMotor.getMotorTemperature());
+    }
 }

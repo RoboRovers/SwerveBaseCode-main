@@ -5,11 +5,9 @@ import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandJoystick;
 import frc.robot.Util.Constants.DriveConstants;
-import frc.robot.Subsystems.Drive.Swerve;
-
+import frc.robot.subsystems.Drive.Swerve;
 
 public class Drive extends Command{
-
     public final Swerve s_Swerve;
     public final CommandJoystick left, right;
 
@@ -20,13 +18,8 @@ public class Drive extends Command{
 
     public static final double DEADBAND = 0.075;
 
-    
 
-
-
-    // public DriveCommand(s_Swerve s_Swerve, CommandXboxController opController, CommandJoystick leftStick, CommandJoystick rightStick) {
     public Drive(Swerve s_Swerve, CommandJoystick left, CommandJoystick right) {
-
         this.s_Swerve = s_Swerve;
         this.xLimiter = new SlewRateLimiter(DriveConstants.kTeleDriveMaxAccelerationUnitsPerSecond);
         this.yLimiter = new SlewRateLimiter(DriveConstants.kTeleDriveMaxAccelerationUnitsPerSecond);
@@ -36,12 +29,10 @@ public class Drive extends Command{
         addRequirements(s_Swerve);
     }
 
-
     @Override
     public void initialize()
     {
-        s_Swerve.faceAllFoward();
-        
+        s_Swerve.faceAllFoward();   
     }
 
     @Override
@@ -60,7 +51,6 @@ public class Drive extends Command{
         turningSpeed = turningLimiter.calculate(turningSpeed) * DriveConstants.kTeleDriveMaxAngularAccelerationUnitsPerSecond;
 
         drive();
-
     }
     
     public void drive()
@@ -68,15 +58,13 @@ public class Drive extends Command{
         if(fieldOriented)
         {
             chassisSpeeds = ChassisSpeeds.fromFieldRelativeSpeeds(new ChassisSpeeds(xSpeed, ySpeed, turningSpeed), s_Swerve.getRotation2d());
-        }else
+        }
+        else
         {
             chassisSpeeds = new ChassisSpeeds(xSpeed, ySpeed, turningSpeed);
         }
         s_Swerve.setModuleStates(chassisSpeeds);        
     }
-
-   
-
 
     @Override
     public void end(boolean interrupted) {
@@ -88,9 +76,6 @@ public class Drive extends Command{
     {
         return false;
     }
-
-
-
 }
 
 
