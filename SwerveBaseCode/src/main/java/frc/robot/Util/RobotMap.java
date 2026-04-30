@@ -26,7 +26,10 @@ public class RobotMap {
         public static final int Back_Right_Drive = 8;
         public static final int Back_Right_Steer = 7;
         public static final int Back_Right_CANCoder = 11;
-        //Climber
-        public static final int climbID = 13;
+        //Shooter
+        public static final int shootRollerID = 13;
+        public static final int shootIndexID = 14;
+        public static final int shootIntakeID = 15;
+
     }
 }

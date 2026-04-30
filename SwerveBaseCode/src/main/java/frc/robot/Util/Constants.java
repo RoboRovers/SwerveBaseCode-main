@@ -122,6 +122,20 @@ public final class Constants {
                 kMaxSpeedMetersPerSecond,
                 kMaxAccelerationMetersPerSecondSquared);
   }
+
+  public static final class ShooterConstants {
+    public static final double shootRollerSpeed = 0.75;
+    public static final double shootIndexSpeed = 0.20; 
+    public static final double shootIntakeSpeed = 0.20;
+
+    public static final boolean shootRollerInverted = false;
+    public static final boolean shootIndexInverted = false;
+    public static final boolean shootIntakeInverted = false;
+
+    public static final int shootRollerCurrentLimit = 40;
+    public static final int shootIndexCurrentLimit = 40;
+    public static final int shootIntakeCurrentLimit = 40;
+  }
 }
 
 

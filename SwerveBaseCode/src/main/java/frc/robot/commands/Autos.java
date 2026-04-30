@@ -14,7 +14,6 @@ import com.pathplanner.lib.controllers.PathFollowingController;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.Util.Constants.AutoConstants;
-import frc.robot.subsystems.Climber;
 import frc.robot.subsystems.Drive.Swerve;
 
 public final class Autos {
@@ -24,7 +23,7 @@ public final class Autos {
     private PIDController transConstants = new PIDController(AutoConstants.kPTranslation, AutoConstants.kITranslation, AutoConstants.kDTranslation);
     private PIDController rotConstants = new PIDController(AutoConstants.kPTheta, AutoConstants.kITheta, AutoConstants.kDTheta);
 
-    public Autos(Drive s_Drive, Swerve s_Swerve, Climber s_Climber) {
+    public Autos(Drive s_Drive, Swerve s_Swerve) {
         this.s_Swerve = s_Swerve;
         this.s_Drive = s_Drive;
 

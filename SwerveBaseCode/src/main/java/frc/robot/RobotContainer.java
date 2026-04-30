@@ -14,7 +14,6 @@ import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import frc.robot.subsystems.Climber;
 import frc.robot.subsystems.Drive.Swerve;
 import frc.robot.Util.Controller;
 
@@ -29,7 +28,6 @@ public class RobotContainer {
   public Controller u_Controller;
   public Swerve s_Swerve;
   public Drive c_Drive;
-  public Climber s_Climber;
   public SendableChooser<Command> autochooser;
   public Autos autos;
 
@@ -56,20 +54,14 @@ public class RobotContainer {
       u_Controller.leftStick.button(2).toggleOnTrue(Commands.runOnce(() -> s_Swerve.zeroHeading()));
       u_Controller.leftStick.button(3).toggleOnTrue(s_Swerve.fieldOrientedToggle());
       u_Controller.leftStick.button(4).onTrue(s_Swerve.resetWheels()); //window looking button
-
-      u_Controller.climbUp.whileTrue(s_Climber.climbUp());
-      u_Controller.climbDown.whileTrue(s_Climber.climbDown());
-      u_Controller.climbStop.whileTrue(s_Climber.climbStop());
   }
 
   public void configureFiles()
   {
       u_Controller = new Controller();
       s_Swerve = new Swerve();
-      c_Drive = new Drive(s_Swerve, u_Controller.leftStick, u_Controller.rightStick);
-      s_Climber = new Climber();
-      autos = new Autos(c_Drive, s_Swerve, s_Climber);
-  }
+      c_Drive = new Drive(s_Swerve, u_Controller.leftStick, u_Controller.rightStick); 
+      autos = new Autos(c_Drive, s_Swerve);}
 
   /** Use this to pass the autonomous command to the main {@link Robot} class.
    * @return the command to run in autonomous **/
