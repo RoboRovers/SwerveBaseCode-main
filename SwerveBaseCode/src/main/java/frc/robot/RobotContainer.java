@@ -59,8 +59,7 @@ public class RobotContainer {
       u_Controller.leftStick.button(3).toggleOnTrue(s_Swerve.fieldOrientedToggle());
       u_Controller.leftStick.button(4).onTrue(s_Swerve.resetWheels()); //window looking button
 
-      u_Controller.shootStop.onTrue(Commands.runOnce(() -> s_Shooter.stop()));
-      u_Controller.shootStart.onTrue(new Shoot(s_Shooter));
+      u_Controller.shootStart.whileTrue(new Shoot(s_Shooter));
       u_Controller.shootInc.onTrue(new ShootFaster(s_Shooter));
       u_Controller.shootDec.onTrue(new ShootSlower(s_Shooter));
   }

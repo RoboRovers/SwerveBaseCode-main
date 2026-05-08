@@ -124,11 +124,11 @@ public final class Constants {
   }
 
   public static final class ShooterConstants {
-    public static final double shootRollerSpeed = 0.75;
-    public static final double shootIndexSpeed = 0.20; 
-    public static final double shootIntakeSpeed = 0.20;
+    public static final double shootRollerSpeed = 0.70;
+    public static final double shootIndexSpeed = 0.50; 
+    public static final double shootIntakeSpeed = 0.50;
 
-    public static final boolean shootRollerInverted = false;
+    public static final boolean shootRollerInverted = true;
     public static final boolean shootIndexInverted = false;
     public static final boolean shootIntakeInverted = false;
 

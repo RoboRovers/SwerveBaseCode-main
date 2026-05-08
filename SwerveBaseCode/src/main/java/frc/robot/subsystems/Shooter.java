@@ -16,7 +16,7 @@ import frc.robot.Util.Constants.ShooterConstants;
 
 
 public class Shooter extends SubsystemBase {
-    public SparkFlex shootIndex;
+    private SparkFlex shootIndex;
     private SparkFlex shootRoller;
     private SparkMax shootIntake;
 
@@ -57,14 +57,15 @@ public class Shooter extends SubsystemBase {
 
     public void shoot()
     {
+        //shootIndex.set(ShooterConstants.shootIndexSpeed);
+        //shootIntake.set(ShooterConstants.shootIntakeSpeed);   
         shootRoller.set(ShooterConstants.shootRollerSpeed);
-        shootIntake.set(ShooterConstants.shootIntakeSpeed);   
     }
-    
+
     public void stop()
     {
-        shootRoller.set(0);
         shootIndex.set(0);
+        shootRoller.set(0);
         shootIntake.set(0);
     }
 

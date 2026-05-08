@@ -5,7 +5,7 @@ import frc.robot.subsystems.Shooter;
 
 public class ShootFaster extends Command{
     private final Shooter s_Shooter;
-    private double delta = 0.04;
+    private double delta = 0.05;
 
     public ShootFaster(Shooter shooter) {
         this.s_Shooter = shooter;
