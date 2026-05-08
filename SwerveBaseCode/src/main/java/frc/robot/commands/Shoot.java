@@ -30,7 +30,7 @@ public class Shoot extends Command {
     @Override
     public void execute() {
         s_Shooter.shoot();
-        if (timer.hasElapsed(1.0))
+        if (timer.hasElapsed(2.0))
         {
             s_Shooter.shootIndex.set(ShooterConstants.shootIndexSpeed);
         }

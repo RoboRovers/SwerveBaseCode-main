@@ -9,7 +9,7 @@ public class Controller {
     public CommandJoystick leftStick, rightStick;
     public CommandXboxController xbox;
     public Trigger zeroHeading, FO_toggle, resetWheels,
-                    climbUp, climbDown, climbStop;
+                    shootStart, shootStop, shootInc, shootDec;
 
     public Controller()
     {
@@ -17,9 +17,10 @@ public class Controller {
         rightStick = new CommandJoystick(Map_Controller.Right_Joystick); 
         xbox = new CommandXboxController(Map_Controller.Xbox_Controller);
 
-        climbUp = xbox.rightBumper();
-        climbDown = xbox.leftBumper();
-        climbStop = xbox.button(7);
+        shootStart = xbox.x();
+        shootStop = xbox.b();
+        shootInc = xbox.leftBumper();
+        shootDec = xbox.rightBumper();
 
         zeroHeading = leftStick.button(5);
         FO_toggle   = leftStick.button(6);

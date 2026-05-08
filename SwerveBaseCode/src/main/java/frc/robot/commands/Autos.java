@@ -17,16 +17,11 @@ import frc.robot.Util.Constants.AutoConstants;
 import frc.robot.subsystems.Drive.Swerve;
 
 public final class Autos {
-    private Drive s_Drive;
-    private Swerve s_Swerve;
     private RobotConfig config;
     private PIDController transConstants = new PIDController(AutoConstants.kPTranslation, AutoConstants.kITranslation, AutoConstants.kDTranslation);
     private PIDController rotConstants = new PIDController(AutoConstants.kPTheta, AutoConstants.kITheta, AutoConstants.kDTheta);
 
     public Autos(Drive s_Drive, Swerve s_Swerve) {
-        this.s_Swerve = s_Swerve;
-        this.s_Drive = s_Drive;
-
         try 
         {
             this.config = RobotConfig.fromGUISettings();
